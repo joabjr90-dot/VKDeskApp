@@ -1,0 +1,36 @@
+
+name: Compilar VK Desk APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Preparar Android
+        run: flutter create --platforms=android .
+
+      - name: Descargar dependencias
+        run: flutter pub get
+
+      - name: Compilar APK
+        run: flutter build apk --debug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VK-Desk-APK
+          path: build/app/outputs/flutter-apk/app-debug.apk
